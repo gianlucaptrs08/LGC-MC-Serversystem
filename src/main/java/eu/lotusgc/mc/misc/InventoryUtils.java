@@ -2,98 +2,72 @@
 package eu.lotusgc.mc.misc;
 
 import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.Base64;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.io.BukkitObjectInputStream;
-import org.bukkit.util.io.BukkitObjectOutputStream;
-import org.yaml.snakeyaml.external.biz.base64Coder.Base64Coder;
 
 import com.comphenix.protocol.utility.StreamSerializer;
 
 public class InventoryUtils {
 	
 	public static String toBase64(Inventory inventory) {
-        try {
-            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-            BukkitObjectOutputStream dataOutput = new BukkitObjectOutputStream(outputStream);
-        
-            // Write the size of the inventory
-            dataOutput.writeInt(inventory.getSize());
-        
-            // Save every element in the list
-            for (int i = 0; i < inventory.getSize(); i++) {
-                dataOutput.writeObject(inventory.getItem(i));
-            }
-        
-            // Serialize that array
-            dataOutput.close();
-            return Base64Coder.encodeLines(outputStream.toByteArray());
-        } catch (Exception e) {
-            throw new IllegalStateException("Unable to save item stacks.", e);
-        }    
-    }
+		return itemStackArrayToBase64(inventory.getContents());
+	}
 	
 	public static Inventory fromBase64(String data) throws IOException {
-        try {
-            ByteArrayInputStream inputStream = new ByteArrayInputStream(Base64Coder.decodeLines(data));
-            BukkitObjectInputStream dataInput = new BukkitObjectInputStream(inputStream);
-            Inventory inventory = Bukkit.getServer().createInventory(null, dataInput.readInt());
-    
-            // Read the serialized inventory
-            for (int i = 0; i < inventory.getSize(); i++) {
-                inventory.setItem(i, (ItemStack) dataInput.readObject());
-            }
-            
-            dataInput.close();
-            return inventory;
-        } catch (ClassNotFoundException e) {
-            throw new IOException("Unable to decode class type.", e);
-        }
-    }
+		ItemStack[] items = itemStackArrayFromBase64(data);
+		Inventory inventory = Bukkit.getServer().createInventory(null, items.length);
+		inventory.setContents(items);
+		return inventory;
+	}
 	
-	 public static String itemStackArrayToBase64(ItemStack[] items) throws IllegalStateException {
-	    	try {
-	            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-	            BukkitObjectOutputStream dataOutput = new BukkitObjectOutputStream(outputStream);
-	            
-	            // Write the size of the inventory
-	            dataOutput.writeInt(items.length);
-	            
-	            // Save every element in the list
-	            for (int i = 0; i < items.length; i++) {
-	                dataOutput.writeObject(items[i]);
-	            }
-	            
-	            // Serialize that array
-	            dataOutput.close();
-	            return Base64Coder.encodeLines(outputStream.toByteArray());
-	        } catch (Exception e) {
-	            throw new IllegalStateException("Unable to save item stacks.", e);
-	        }
-	    }
+	public static String itemStackArrayToBase64(ItemStack[] items) throws IllegalStateException {
+		try {
+			ItemStack[] copy = new ItemStack[items.length];
+			for (int i = 0; i < items.length; i++) {
+				copy[i] = (items[i] == null) ? ItemStack.empty() : items[i];
+			}
+			return Base64.getEncoder().encodeToString(ItemStack.serializeItemsAsBytes(copy));
+		} catch (Exception e) {
+			throw new IllegalStateException("Unable to save item stacks.", e);
+		}
+	}
 	
 	public static ItemStack[] itemStackArrayFromBase64(String data) throws IOException {
-    	try {
-            ByteArrayInputStream inputStream = new ByteArrayInputStream(Base64Coder.decodeLines(data));
-            BukkitObjectInputStream dataInput = new BukkitObjectInputStream(inputStream);
-            ItemStack[] items = new ItemStack[dataInput.readInt()];
-    
-            // Read the serialized inventory
-            for (int i = 0; i < items.length; i++) {
-            	items[i] = (ItemStack) dataInput.readObject();
-            }
-            
-            dataInput.close();
-            return items;
-        } catch (ClassNotFoundException e) {
-            throw new IOException("Unable to decode class type.", e);
-        }
-    }
+		byte[] bytes;
+		try {
+			bytes = Base64.getMimeDecoder().decode(data);
+		} catch (IllegalArgumentException e) {
+			throw new IOException("Unable to decode item stacks.", e);
+		}
+		if (bytes.length > 1 && (bytes[0] & 0xFF) == 0xAC && (bytes[1] & 0xFF) == 0xED) {
+			//data saved before the switch to paper (java serialization)
+			return legacyItemStackArrayFromBytes(bytes);
+		}
+		try {
+			return ItemStack.deserializeItemsFromBytes(bytes);
+		} catch (Exception e) {
+			throw new IOException("Unable to decode item stacks.", e);
+		}
+	}
+	
+	@SuppressWarnings("deprecation")
+	private static ItemStack[] legacyItemStackArrayFromBytes(byte[] bytes) throws IOException {
+		try (BukkitObjectInputStream dataInput = new BukkitObjectInputStream(new ByteArrayInputStream(bytes))) {
+			ItemStack[] items = new ItemStack[dataInput.readInt()];
+			for (int i = 0; i < items.length; i++) {
+				items[i] = (ItemStack) dataInput.readObject();
+			}
+			return items;
+		} catch (ClassNotFoundException e) {
+			throw new IOException("Unable to decode class type.", e);
+		}
+	}
 	
 	public static String saveModdedStacksData(ItemStack[] itemStacks) {
 	    StringBuilder stringBuilder = new StringBuilder();

@@ -42,7 +42,7 @@ import eu.lotusgc.mc.misc.Playerdata;
 import eu.lotusgc.mc.misc.Prefix;
 import eu.lotusgc.mc.misc.RAMInfo;
 import eu.lotusgc.mc.misc.Serverdata;
-import net.md_5.bungee.api.ChatColor;
+import eu.lotusgc.mc.misc.TextUtils;
 
 public class LotusController {
 	
@@ -176,7 +176,7 @@ public class LotusController {
 		if(langMap.containsKey(language)) {
 			HashMap<String, String> localMap = langMap.get(language);
 			if(localMap.containsKey(path)) {
-				return ChatColor.translateAlternateColorCodes('&', localMap.get(path));
+				return TextUtils.translateColors('&', localMap.get(path));
 			}else {
 				return "The path '" + path + "' does not exist!";
 			}
@@ -245,7 +245,7 @@ public class LotusController {
 	public ItemStack defItem(Material material, String displayName, int amount) {
 		ItemStack is = new ItemStack(material, amount);
 		ItemMeta im = is.getItemMeta();
-		im.setDisplayName(displayName);
+		im.displayName(TextUtils.toItemComponent(displayName));
 		is.setItemMeta(im);
 		return is;
 	}
@@ -255,12 +255,12 @@ public class LotusController {
 		int randomIndex = random.nextInt(materialList.size());
 		ItemStack is = new ItemStack(materialList.get(randomIndex), amount);
 		ItemMeta im = is.getItemMeta();
-		im.setDisplayName(displayName);
+		im.displayName(TextUtils.toItemComponent(displayName));
 		List<String> loreList = new ArrayList<>();
 		for(String string : lore) {
 			loreList.add(string);
 		}
-		im.setLore(loreList);
+		im.lore(TextUtils.toItemComponents(loreList));
 		is.setItemMeta(im);
 		return is;
 	}
@@ -270,7 +270,7 @@ public class LotusController {
 		PotionMeta pm = (PotionMeta) is.getItemMeta();
 		pm.setBasePotionType(potionType);
 		pm.setColor(potionColor);
-		pm.setDisplayName(displayName);
+		pm.displayName(TextUtils.toItemComponent(displayName));
 		is.setItemMeta(pm);
 		return is;
 	}
@@ -278,7 +278,7 @@ public class LotusController {
 	public ItemStack enchantedItem(Material material, int amount, String displayName, Enchantment enchantment) {
 		ItemStack is = new ItemStack(material, amount);
 		ItemMeta im = is.getItemMeta();
-		im.setDisplayName(displayName);
+		im.displayName(TextUtils.toItemComponent(displayName));
 		im.addEnchant(enchantment, 1, true);
 		is.setItemMeta(im);
 		return is;
@@ -291,8 +291,8 @@ public class LotusController {
 		}
 		ItemStack is = new ItemStack(material, amount);
 		ItemMeta im = is.getItemMeta();
-		im.setDisplayName(displayname);
-		im.setLore(loreList);
+		im.displayName(TextUtils.toItemComponent(displayname));
+		im.lore(TextUtils.toItemComponents(loreList));
 		is.setItemMeta(im);
 		return is;
 	}
@@ -302,7 +302,7 @@ public class LotusController {
 		ItemStack skull = new ItemStack(Material.PLAYER_HEAD, amount);
 		SkullMeta skullMeta = (SkullMeta) skull.getItemMeta();
 		skullMeta.setOwner(skullOwner);
-		skullMeta.setDisplayName(displayname);
+		skullMeta.displayName(TextUtils.toItemComponent(displayname));
 		skull.setItemMeta(skullMeta);
 		return skull;
 	}
@@ -311,7 +311,7 @@ public class LotusController {
 		ItemStack skull = new ItemStack(Material.PLAYER_HEAD, amount);
 		SkullMeta skullMeta = (SkullMeta) skull.getItemMeta();
 		skullMeta.setOwningPlayer(Bukkit.getOfflinePlayer(skullOwner.getUniqueId()));
-		skullMeta.setDisplayName(displayname);
+		skullMeta.displayName(TextUtils.toItemComponent(displayname));
 		skull.setItemMeta(skullMeta);
 		return skull;
 	}
@@ -341,8 +341,8 @@ public class LotusController {
 		if(isLocked) {
 			lore.add("§7Locked: §cyes");
 		}
-		im.setLore(lore);
-		im.setDisplayName(fancyName);
+		im.lore(TextUtils.toItemComponents(lore));
+		im.displayName(TextUtils.toItemComponent(fancyName));
 		is.setItemMeta(im);
 		return is;
 	}
@@ -351,10 +351,10 @@ public class LotusController {
 		List<String> lore = new ArrayList<>();
 		ItemStack item = new ItemStack(mat, 1);
 		ItemMeta meta = item.getItemMeta();
-		meta.setDisplayName(dpname);
+		meta.displayName(TextUtils.toItemComponent(dpname));
 		lore.add("§7Current Players on");
 		lore.add("§a" + dpname + "§7: §a" + world.getPlayers().size());
-		meta.setLore(lore);
+		meta.lore(TextUtils.toItemComponents(lore));
 		item.setItemMeta(meta);
 		return item;
 	}
@@ -499,7 +499,7 @@ public class LotusController {
 	private static final Pattern HEX_PATTERN = Pattern.compile("#[0-9a-fA-F]{6}");
 	public static String translateHEX(String text) {
 		Matcher matcher = HEX_PATTERN.matcher(text);
-		while(matcher.find()) { text = text.replace(matcher.group(), ChatColor.of(matcher.group()).toString()); }
+		while(matcher.find()) { text = text.replace(matcher.group(), TextUtils.hexToLegacy(matcher.group())); }
 		return text;
 	}
 	

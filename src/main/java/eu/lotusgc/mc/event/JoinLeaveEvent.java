@@ -21,6 +21,7 @@ import eu.lotusgc.mc.misc.InputType;
 import eu.lotusgc.mc.misc.MySQL;
 import eu.lotusgc.mc.misc.Playerdata;
 import eu.lotusgc.mc.misc.Serverdata;
+import eu.lotusgc.mc.misc.TextUtils;
 import net.luckperms.api.model.user.User;
 import net.luckperms.api.model.user.UserManager;
 
@@ -34,7 +35,7 @@ public class JoinLeaveEvent implements Listener{
 		Player player = event.getPlayer();
 		LotusController lc = new LotusController();
 		new ScoreboardHandler().setScoreboard(player);
-		event.setJoinMessage("§7[§a+§7] " + player.getDisplayName());
+		event.joinMessage(TextUtils.toComponent("§7[§a+§7] " + TextUtils.toLegacy(player.displayName())));
 		updateOnlineStatus(player, true);
 		timeMap.put(player.getUniqueId(), (System.currentTimeMillis() / 1000));
 		boolean whitelistedServer = lc.translateBoolean(lc.getServerData(lc.getServerName(), Serverdata.AllowPlayerInventorySync, InputType.Servername));
@@ -60,7 +61,7 @@ public class JoinLeaveEvent implements Listener{
 	public void onQuit(PlayerQuitEvent event) {
 		Player player = event.getPlayer();
 		LotusController lc = new LotusController();
-		event.setQuitMessage("§7[§c-§7] " + event.getPlayer().getDisplayName());
+		event.quitMessage(TextUtils.toComponent("§7[§c-§7] " + TextUtils.toLegacy(event.getPlayer().displayName())));
 		updateOnlineStatus(event.getPlayer(), false);
 		if(timeMap.containsKey(event.getPlayer().getUniqueId())) {
 			long timeStamp = timeMap.get(event.getPlayer().getUniqueId());

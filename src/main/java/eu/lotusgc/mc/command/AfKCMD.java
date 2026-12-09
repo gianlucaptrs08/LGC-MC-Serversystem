@@ -11,11 +11,11 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 
 import eu.lotusgc.mc.main.LotusController;
 import eu.lotusgc.mc.main.Main;
+import io.papermc.paper.event.player.AsyncChatEvent;
 
 public class AfKCMD implements Listener, CommandExecutor{
 	
@@ -49,7 +49,7 @@ public class AfKCMD implements Listener, CommandExecutor{
 	}
 	
 	@EventHandler
-	public void onChat(AsyncPlayerChatEvent event) {
+	public void onChat(AsyncChatEvent event) {
 		LotusController lc = new LotusController();
 		if(afkList.contains(event.getPlayer().getUniqueId())) {
 			afkList.remove(event.getPlayer().getUniqueId());

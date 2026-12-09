@@ -10,6 +10,7 @@ import org.bukkit.inventory.MenuType;
 
 import eu.lotusgc.mc.main.LotusController;
 import eu.lotusgc.mc.main.Main;
+import eu.lotusgc.mc.misc.TextUtils;
 
 public class WorkbenchCMD implements CommandExecutor{
 
@@ -22,7 +23,7 @@ public class WorkbenchCMD implements CommandExecutor{
 			LotusController lc = new LotusController();
 			if(player.hasPermission("lgc.command.workbench")) {
 				lc.sendMessageReady(player, "command.workbench.open");
-				InventoryView view = MenuType.CRAFTING.create(player, "§aMobile Workbench");
+				InventoryView view = MenuType.CRAFTING.create(player, TextUtils.toComponent("§aMobile Workbench"));
 				player.openInventory(view);
 			}else {
 				lc.noPerm(player, "lgc.command.workbench");

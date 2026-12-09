@@ -21,7 +21,6 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.event.player.PlayerSignOpenEvent;
 import org.bukkit.inventory.ItemStack;
 
 import eu.lotusgc.mc.main.LotusController;
@@ -29,7 +28,9 @@ import eu.lotusgc.mc.main.Main;
 import eu.lotusgc.mc.misc.Money;
 import eu.lotusgc.mc.misc.MySQL;
 import eu.lotusgc.mc.misc.Prefix;
-import net.md_5.bungee.api.ChatColor;
+import eu.lotusgc.mc.misc.TextUtils;
+import io.papermc.paper.event.player.PlayerOpenSignEvent;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 
 public class ShopHandler implements Listener {
 	
@@ -51,21 +52,21 @@ public class ShopHandler implements Listener {
 	public void onSignChange(SignChangeEvent event) {
 		Player player = event.getPlayer();
 		LotusController lc = new LotusController();
-		if(event.getLine(0).equalsIgnoreCase("[shop]")) {
+		if(TextUtils.toLegacy(event.line(0)).equalsIgnoreCase("[shop]")) {
 			if(player.hasPermission("lgc.event.adminshop.create")) {
-				String l1 = event.getLine(1);
+				String l1 = TextUtils.toLegacy(event.line(1));
 				Material material = Material.matchMaterial(l1);
 				if(material != null) {
 					int amount = 1;
-					if(event.getLine(2).matches("^[0-9]+$")) {
-						amount = Integer.parseInt(event.getLine(2));
+					if(TextUtils.toLegacy(event.line(2)).matches("^[0-9]+$")) {
+						amount = Integer.parseInt(TextUtils.toLegacy(event.line(2)));
 						int maxAmount = material.getMaxStackSize();
 						if(amount > maxAmount) {
 							amount = maxAmount;
 							//player.sendMessage("item can only be stacked up to " + maxAmount + " items!!!!!!!");
 							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "event.shop.create.itemAmountInfo").replace("%maxAmount%", maxAmount + "").replace("%item%", material.toString().toUpperCase()));
 						}
-						String l3 = event.getLine(3);
+						String l3 = TextUtils.toLegacy(event.line(3));
 						boolean isBuySell = false;
 						for(int i = 0; i < l3.length(); i++) {
 							char c = l3.charAt(i);
@@ -76,16 +77,16 @@ public class ShopHandler implements Listener {
 						}
 						if(isBuySell) {
 							String[] split = l3.split(":");
-							event.setLine(0, "§cAdminshop");
-							event.setLine(1, "§6" + Objects.requireNonNullElse(material.getKeyOrNull().getKey().toUpperCase(), "§cERROR!") );
-							event.setLine(2, "§7Amount: §a" + amount);
-							event.setLine(3, "§a" + split[0] + " §7| §c" + split[1]);
+							event.line(0, TextUtils.toComponent("§cAdminshop"));
+							event.line(1, TextUtils.toComponent("§6" + Objects.requireNonNullElse(material.getKey().getKey().toUpperCase(), "§cERROR!") ));
+							event.line(2, TextUtils.toComponent("§7Amount: §a" + amount));
+							event.line(3, TextUtils.toComponent("§a" + split[0] + " §7| §c" + split[1]));
 							addShopSign(event.getBlock().getLocation(), material, amount, Double.parseDouble(split[0]), Double.parseDouble(split[1]), player, lc.getServerName());
 						}else {
-							event.setLine(0, "§cAdminshop");
-							event.setLine(1, "§6" + Objects.requireNonNullElse(material.getKeyOrNull().getKey().toUpperCase(), "§cERROR!"));
-							event.setLine(2, "§7Amount: §a" + amount);
-							event.setLine(3, "§a" + l3);
+							event.line(0, TextUtils.toComponent("§cAdminshop"));
+							event.line(1, TextUtils.toComponent("§6" + Objects.requireNonNullElse(material.getKey().getKey().toUpperCase(), "§cERROR!")));
+							event.line(2, TextUtils.toComponent("§7Amount: §a" + amount));
+							event.line(3, TextUtils.toComponent("§a" + l3));
 							addShopSign(event.getBlock().getLocation(), material, amount, Double.parseDouble(l3), -1, player, lc.getServerName());
 						}
 						player.sendMessage("shop sign created");
@@ -100,7 +101,7 @@ public class ShopHandler implements Listener {
 	}	
 	
 	@EventHandler
-	public void onSignOpen(PlayerSignOpenEvent event) {
+	public void onSignOpen(PlayerOpenSignEvent event) {
 		LotusController lc = new LotusController();
 		if(isShopSign(event.getSign().getLocation(), lc.getServerName())) {
 			event.setCancelled(true);
@@ -128,7 +129,7 @@ public class ShopHandler implements Listener {
 			if(action == Action.LEFT_CLICK_BLOCK) {
 				//sell
 				if(isShopSign(sign.getLocation(), lc.getServerName())) {
-					Material material = Material.matchMaterial(ChatColor.stripColor(sign.getTargetSide(player).getLine(1)));
+					Material material = Material.matchMaterial(PlainTextComponentSerializer.plainText().serialize(sign.getTargetSide(player).line(1)));
 					if(material != null) {
 						String[] prices = getPrices(sign.getLocation(), lc.getServerName());
 						int sellPrice = 0;
@@ -138,7 +139,7 @@ public class ShopHandler implements Listener {
 						}else {
 							if(prices[1].matches("^[0-9]+$")) {
 								sellPrice = Integer.parseInt(prices[1]);
-								String oldCount = sign.getTargetSide(player).getLine(2).substring(12);
+								String oldCount = TextUtils.toLegacy(sign.getTargetSide(player).line(2)).substring(12);
 								int amt = Integer.parseInt(oldCount);
 								ItemStack is = new ItemStack(material, amt);
 								if(player.getInventory().getItemInMainHand() != null) {
@@ -174,13 +175,13 @@ public class ShopHandler implements Listener {
 			}else if(action == Action.RIGHT_CLICK_BLOCK) {
 				//buy
 				if(isShopSign(sign.getLocation(), lc.getServerName())) {
-					Material material = Material.matchMaterial(ChatColor.stripColor(sign.getTargetSide(player).getLine(1)));
+					Material material = Material.matchMaterial(PlainTextComponentSerializer.plainText().serialize(sign.getTargetSide(player).line(1)));
 					if(material != null) {
 						String[] prices = getPrices(sign.getLocation(), lc.getServerName());
 						int buyPrice = 0;
 						if(prices[0].matches("^[0-9]+$")) {
 							buyPrice = Integer.parseInt(prices[0]);
-							String oldCount = sign.getTargetSide(player).getLine(2).substring(12);
+							String oldCount = TextUtils.toLegacy(sign.getTargetSide(player).line(2)).substring(12);
 							int amt = Integer.parseInt(oldCount);
 							ItemStack is = new ItemStack(material, amt);
 							if(lc.hasEnoughFunds(player, buyPrice, Money.POCKET)) {
@@ -236,7 +237,7 @@ public class ShopHandler implements Listener {
 			ps.setInt(4, location.getBlockX());
 			ps.setInt(5, location.getBlockY());
 			ps.setInt(6, location.getBlockZ());
-			ps.setString(7, Objects.requireNonNullElse(material.getKeyOrNull().getKey().toUpperCase(), "§cERROR!"));
+			ps.setString(7, Objects.requireNonNullElse(material.getKey().getKey().toUpperCase(), "§cERROR!"));
 			ps.setInt(8, amount);
 			ps.setDouble(9, buyPrice);
 			ps.setDouble(10, sellPrice);

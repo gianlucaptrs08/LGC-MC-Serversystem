@@ -10,6 +10,7 @@ import org.bukkit.entity.Player;
 import eu.lotusgc.mc.main.LotusController;
 import eu.lotusgc.mc.main.Main;
 import eu.lotusgc.mc.misc.Prefix;
+import eu.lotusgc.mc.misc.TextUtils;
 
 public class GamemodeCMD implements CommandExecutor{
 
@@ -69,44 +70,44 @@ public class GamemodeCMD implements CommandExecutor{
 					if(playerTarget != null) {
 						switch(mode) {
 						case "0": 
-							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.gamemode.other.self").replace("%newGamemode%", "Survival").replace("%displayer%", playerTarget.getDisplayName()));
-							playerTarget.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(playerTarget, "command.gamemode.other.recipient").replace("%newGamemode%", "Survival").replace("%displayer%", playerTarget.getDisplayName()));
-							player.setGameMode(GameMode.SURVIVAL);
+							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.gamemode.other.self").replace("%newGamemode%", "Survival").replace("%displayer%", TextUtils.toLegacy(playerTarget.displayName())));
+							playerTarget.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(playerTarget, "command.gamemode.other.recipient").replace("%newGamemode%", "Survival").replace("%displayer%", TextUtils.toLegacy(player.displayName())));
+							playerTarget.setGameMode(GameMode.SURVIVAL);
 							break;
 						case "1": 
-							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.gamemode.other.self").replace("%newGamemode%", "Creative").replace("%displayer%", playerTarget.getDisplayName()));
-							playerTarget.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(playerTarget, "command.gamemode.other.recipient").replace("%newGamemode%", "Creative").replace("%displayer%", playerTarget.getDisplayName())); 
-							player.setGameMode(GameMode.CREATIVE);
+							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.gamemode.other.self").replace("%newGamemode%", "Creative").replace("%displayer%", TextUtils.toLegacy(playerTarget.displayName())));
+							playerTarget.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(playerTarget, "command.gamemode.other.recipient").replace("%newGamemode%", "Creative").replace("%displayer%", TextUtils.toLegacy(player.displayName()))); 
+							playerTarget.setGameMode(GameMode.CREATIVE);
 							break;
 						case "2": 
-							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.gamemode.other.self").replace("%newGamemode%", "Adventure").replace("%displayer%", playerTarget.getDisplayName()));
-							playerTarget.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(playerTarget, "command.gamemode.other.recipient").replace("%newGamemode%", "Adventure").replace("%displayer%", playerTarget.getDisplayName())); 
-							player.setGameMode(GameMode.ADVENTURE);
+							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.gamemode.other.self").replace("%newGamemode%", "Adventure").replace("%displayer%", TextUtils.toLegacy(playerTarget.displayName())));
+							playerTarget.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(playerTarget, "command.gamemode.other.recipient").replace("%newGamemode%", "Adventure").replace("%displayer%", TextUtils.toLegacy(player.displayName()))); 
+							playerTarget.setGameMode(GameMode.ADVENTURE);
 							break;
 						case "3": 
-							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.gamemode.other.self").replace("%newGamemode%", "Spectator").replace("%displayer%", playerTarget.getDisplayName()));
-							playerTarget.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(playerTarget, "command.gamemode.other.recipient").replace("%newGamemode%", "Spectator").replace("%displayer%", playerTarget.getDisplayName())); 
-							player.setGameMode(GameMode.SPECTATOR);
+							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.gamemode.other.self").replace("%newGamemode%", "Spectator").replace("%displayer%", TextUtils.toLegacy(playerTarget.displayName())));
+							playerTarget.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(playerTarget, "command.gamemode.other.recipient").replace("%newGamemode%", "Spectator").replace("%displayer%", TextUtils.toLegacy(player.displayName()))); 
+							playerTarget.setGameMode(GameMode.SPECTATOR);
 							break;
 						case "survival": 
-							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.gamemode.other.self").replace("%newGamemode%", "Survival").replace("%displayer%", playerTarget.getDisplayName()));
-							playerTarget.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(playerTarget, "command.gamemode.other.recipient").replace("%newGamemode%", "Survival").replace("%displayer%", playerTarget.getDisplayName())); 
-							player.setGameMode(GameMode.SURVIVAL);
+							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.gamemode.other.self").replace("%newGamemode%", "Survival").replace("%displayer%", TextUtils.toLegacy(playerTarget.displayName())));
+							playerTarget.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(playerTarget, "command.gamemode.other.recipient").replace("%newGamemode%", "Survival").replace("%displayer%", TextUtils.toLegacy(player.displayName()))); 
+							playerTarget.setGameMode(GameMode.SURVIVAL);
 							break;
 						case "creative": 
-							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.gamemode.other.self").replace("%newGamemode%", "Creative").replace("%displayer%", playerTarget.getDisplayName()));
-							playerTarget.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(playerTarget, "command.gamemode.other.recipient").replace("%newGamemode%", "Creative").replace("%displayer%", playerTarget.getDisplayName()));
-							player.setGameMode(GameMode.CREATIVE);
+							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.gamemode.other.self").replace("%newGamemode%", "Creative").replace("%displayer%", TextUtils.toLegacy(playerTarget.displayName())));
+							playerTarget.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(playerTarget, "command.gamemode.other.recipient").replace("%newGamemode%", "Creative").replace("%displayer%", TextUtils.toLegacy(player.displayName())));
+							playerTarget.setGameMode(GameMode.CREATIVE);
 							break;
 						case "adventure": 
-							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.gamemode.other.self").replace("%newGamemode%", "Adventure").replace("%displayer%", playerTarget.getDisplayName()));
-							playerTarget.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(playerTarget, "command.gamemode.other.recipient").replace("%newGamemode%", "Adventure").replace("%displayer%", playerTarget.getDisplayName())); 
-							player.setGameMode(GameMode.ADVENTURE);
+							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.gamemode.other.self").replace("%newGamemode%", "Adventure").replace("%displayer%", TextUtils.toLegacy(playerTarget.displayName())));
+							playerTarget.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(playerTarget, "command.gamemode.other.recipient").replace("%newGamemode%", "Adventure").replace("%displayer%", TextUtils.toLegacy(player.displayName()))); 
+							playerTarget.setGameMode(GameMode.ADVENTURE);
 							break;
 						case "spectator": 
-							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.gamemode.other.self").replace("%newGamemode%", "Spectator").replace("%displayer%", playerTarget.getDisplayName()));
-							playerTarget.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(playerTarget, "command.gamemode.other.recipient").replace("%newGamemode%", "Spectator").replace("%displayer%", playerTarget.getDisplayName()));
-							player.setGameMode(GameMode.SPECTATOR);
+							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.gamemode.other.self").replace("%newGamemode%", "Spectator").replace("%displayer%", TextUtils.toLegacy(playerTarget.displayName())));
+							playerTarget.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(playerTarget, "command.gamemode.other.recipient").replace("%newGamemode%", "Spectator").replace("%displayer%", TextUtils.toLegacy(player.displayName())));
+							playerTarget.setGameMode(GameMode.SPECTATOR);
 							break;
 						}
 					}else {

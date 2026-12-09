@@ -8,9 +8,8 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import eu.lotusgc.mc.misc.TextUtils;
 
-import net.md_5.bungee.api.ChatMessageType;
-import net.md_5.bungee.api.chat.TextComponent;
 
 public class NotifyBiomeChange implements Listener {
 	
@@ -24,7 +23,7 @@ public class NotifyBiomeChange implements Listener {
 			if (biomeMap.containsKey(player)) {
 				if (!biomeMap.get(player).equals(biome)) {
 					biomeMap.put(player, biome);
-					player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacy("§aYou have entered a new biome: §6" + upperCaseWords(biome)));
+					player.sendActionBar(TextUtils.toComponent("§aYou have entered a new biome: §6" + upperCaseWords(biome)));
 				}
 			} else {
 				biomeMap.put(player, biome);

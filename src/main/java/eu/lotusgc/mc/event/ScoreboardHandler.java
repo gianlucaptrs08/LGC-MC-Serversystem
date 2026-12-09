@@ -17,7 +17,6 @@ import java.util.Random;
 import java.util.TimeZone;
 
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
@@ -27,7 +26,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scoreboard.Criteria;
 import org.bukkit.scoreboard.DisplaySlot;
@@ -45,9 +43,14 @@ import eu.lotusgc.mc.misc.MySQL;
 import eu.lotusgc.mc.misc.Playerdata;
 import eu.lotusgc.mc.misc.Prefix;
 import eu.lotusgc.mc.misc.ServerRestarter;
+import eu.lotusgc.mc.misc.TextUtils;
 import eu.lotusgc.mc.misc.util.LotusPlayer;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import net.luckperms.api.model.user.User;
 import net.luckperms.api.model.user.UserManager;
+import io.papermc.paper.event.player.AsyncChatEvent;
 
 public class ScoreboardHandler implements Listener {
 
@@ -78,7 +81,7 @@ public class ScoreboardHandler implements Listener {
 
 	public void setScoreboard(Player player) {
 		Scoreboard sb = Bukkit.getScoreboardManager().getNewScoreboard();
-		Objective o = sb.registerNewObjective("aaa", Criteria.DUMMY, "LGCINFOBOARD");
+		Objective o = sb.registerNewObjective("aaa", Criteria.DUMMY, TextUtils.toComponent("LGCINFOBOARD"));
 		LotusController lc = new LotusController();
 		String sbPrefix = lc.getPrefix(Prefix.SCOREBOARD);
 		LotusPlayer lp = new LotusPlayer(player);
@@ -87,7 +90,7 @@ public class ScoreboardHandler implements Listener {
 		sbSwitch++;
 		if (sbSwitch == 10)
 			sbSwitch = 0; // resetting the Switcher to 0 so the views are going back again :)
-		o.setDisplayName(sbPrefix);
+		o.displayName(TextUtils.toComponent(sbPrefix));
 		int sbState = getSBState(player);
 		if (sbState == 0) {
 			// Player chose not to have a sideboard.
@@ -177,7 +180,7 @@ public class ScoreboardHandler implements Listener {
 				DecimalFormat dF = new DecimalFormat("#");
 				if (dist >= 0.25 && dist <= fenceSize) {
 					players++;
-					playerRadar.add("§6" + dF.format(dist) + "§7 :§a " + all.getCustomName());
+					playerRadar.add("§6" + dF.format(dist) + "§7 :§a " + TextUtils.toLegacy(all.customName()));
 					if (players > 14)
 						break;
 				}
@@ -198,13 +201,13 @@ public class ScoreboardHandler implements Listener {
 			// entityradar
 			List<String> entityRadar = new ArrayList<>();
 			double fenceSize = 0.0;
-			ChatColor cc = null;
+			String cc = null;
 			if (player.hasPermission("lgc.isStaff") || player.hasPermission("lgc.isPremium")) {
 				fenceSize = 64.0;
-				cc = ChatColor.RED;
+				cc = "§c";
 			} else {
 				fenceSize = 32.0;
-				cc = ChatColor.GOLD;
+				cc = "§6";
 			}
 			int entities = 0;
 			List<Entity> entity = player.getNearbyEntities(fenceSize, fenceSize, fenceSize);
@@ -311,28 +314,28 @@ public class ScoreboardHandler implements Listener {
 		}
 		player.setScoreboard(sb);
 
-		Team owner = getTeam(sb, "owner", ChatColor.AQUA);
-		Team projlead = getTeam(sb, "projectlead", ChatColor.DARK_GRAY);
-		Team viceProjLead = getTeam(sb, "viceprojlead", ChatColor.DARK_GRAY);
-		Team staffmanager = getTeam(sb, "staffmanager", ChatColor.DARK_GRAY);
-		Team staffsupervisor = getTeam(sb, "staffsupervisor", ChatColor.DARK_GRAY);
-		Team developer = getTeam(sb, "developer", ChatColor.DARK_GRAY);
-		Team headofcommunity = getTeam(sb, "headofcommunity", ChatColor.DARK_GRAY);
-		Team humanresources = getTeam(sb, "humanresources", ChatColor.DARK_GRAY);
-		Team qualityassman = getTeam(sb, "qualityassman", ChatColor.DARK_GRAY);
-		Team admin = getTeam(sb, "admin", ChatColor.GRAY);
-		Team builder = getTeam(sb, "builder", ChatColor.GRAY);
-		Team designer = getTeam(sb, "designer", ChatColor.GRAY);
-		Team moderator = getTeam(sb, "moderator", ChatColor.GRAY);
-		Team support = getTeam(sb, "support", ChatColor.GRAY);
-		Team translator = getTeam(sb, "translator", ChatColor.GRAY);
-		Team addon = getTeam(sb, "addon", ChatColor.GRAY);
-		Team retired = getTeam(sb, "retired", ChatColor.WHITE);
-		Team beta = getTeam(sb, "beta", ChatColor.WHITE);
-		Team userg = getTeam(sb, "default", ChatColor.WHITE);
+		Team owner = getTeam(sb, "owner", NamedTextColor.AQUA);
+		Team projlead = getTeam(sb, "projectlead", NamedTextColor.DARK_GRAY);
+		Team viceProjLead = getTeam(sb, "viceprojlead", NamedTextColor.DARK_GRAY);
+		Team staffmanager = getTeam(sb, "staffmanager", NamedTextColor.DARK_GRAY);
+		Team staffsupervisor = getTeam(sb, "staffsupervisor", NamedTextColor.DARK_GRAY);
+		Team developer = getTeam(sb, "developer", NamedTextColor.DARK_GRAY);
+		Team headofcommunity = getTeam(sb, "headofcommunity", NamedTextColor.DARK_GRAY);
+		Team humanresources = getTeam(sb, "humanresources", NamedTextColor.DARK_GRAY);
+		Team qualityassman = getTeam(sb, "qualityassman", NamedTextColor.DARK_GRAY);
+		Team admin = getTeam(sb, "admin", NamedTextColor.GRAY);
+		Team builder = getTeam(sb, "builder", NamedTextColor.GRAY);
+		Team designer = getTeam(sb, "designer", NamedTextColor.GRAY);
+		Team moderator = getTeam(sb, "moderator", NamedTextColor.GRAY);
+		Team support = getTeam(sb, "support", NamedTextColor.GRAY);
+		Team translator = getTeam(sb, "translator", NamedTextColor.GRAY);
+		Team addon = getTeam(sb, "addon", NamedTextColor.GRAY);
+		Team retired = getTeam(sb, "retired", NamedTextColor.WHITE);
+		Team beta = getTeam(sb, "beta", NamedTextColor.WHITE);
+		Team userg = getTeam(sb, "default", NamedTextColor.WHITE);
 		Team afk = sb.registerNewTeam("00500");
-		afk.setPrefix("§9");
-		afk.setColor(ChatColor.DARK_AQUA);
+		afk.prefix(TextUtils.toComponent("§9"));
+		afk.color(NamedTextColor.DARK_AQUA);
 
 		for (Player all : Bukkit.getOnlinePlayers()) {
 			// Lotus Internal
@@ -341,10 +344,11 @@ public class ScoreboardHandler implements Listener {
 			String clan = lp1.getClan();
 			String id = String.valueOf(lp1.getLGCId());
 			if (nick.equalsIgnoreCase("none")) {
-				all.setCustomName(all.getName());
+				all.customName(TextUtils.toComponent(all.getName()));
 			} else {
-				all.setCustomName(nick);
+				all.customName(TextUtils.toComponent(nick));
 			}
+			String customName = TextUtils.toLegacy(all.customName());
 			if (clan.equalsIgnoreCase("none")) {
 				clan = "";
 			}
@@ -355,114 +359,115 @@ public class ScoreboardHandler implements Listener {
 
 			if (AfKCMD.afkList.contains(all.getUniqueId())) {
 				afk.addEntry(all.getName());
-				all.setPlayerListName("§9" + all.getCustomName() + " §7(§a" + id + "§7) §f" + clan);
+				all.playerListName(TextUtils.toComponent("§9" + customName + " §7(§a" + id + "§7) §f" + clan));
 			} else {
 				// if player is not afk
 				if (user.getPrimaryGroup().equalsIgnoreCase("owner")) {
 					owner.addEntry(all.getName());
-					all.setDisplayName(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + all.getCustomName()
-							+ " §7(§a" + id + "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + customName
+							+ " §7(§a" + id + "§7) §f" + clan));
 				} else if (user.getPrimaryGroup().equalsIgnoreCase("projectlead")) {
 					projlead.addEntry(all.getName());
-					all.setDisplayName(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + all.getCustomName()
-							+ " §7(§a" + id + "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + customName
+							+ " §7(§a" + id + "§7) §f" + clan));
 				} else if (user.getPrimaryGroup().equalsIgnoreCase("viceprojectleader")) {
 					viceProjLead.addEntry(all.getName());
-					all.setDisplayName(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + all.getCustomName()
-							+ " §7(§a" + id + "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + customName
+							+ " §7(§a" + id + "§7) §f" + clan));
 				} else if (user.getPrimaryGroup().equalsIgnoreCase("staffmanager")) {
 					staffmanager.addEntry(all.getName());
-					all.setDisplayName(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + all.getCustomName()
-							+ " §7(§a" + id + "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + customName
+							+ " §7(§a" + id + "§7) §f" + clan));
 				} else if (user.getPrimaryGroup().equalsIgnoreCase("staffsupervisor")) {
 					staffsupervisor.addEntry(all.getName());
-					all.setDisplayName(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + all.getCustomName()
-							+ " §7(§a" + id + "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + customName
+							+ " §7(§a" + id + "§7) §f" + clan));
 				} else if (user.getPrimaryGroup().equalsIgnoreCase("developer")) {
 					developer.addEntry(all.getName());
-					all.setDisplayName(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + all.getCustomName()
-							+ " §7(§a" + id + "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + customName
+							+ " §7(§a" + id + "§7) §f" + clan));
 				} else if (user.getPrimaryGroup().equalsIgnoreCase("headofcommunity")) {
 					headofcommunity.addEntry(all.getName());
-					all.setDisplayName(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + all.getCustomName()
-							+ " §7(§a" + id + "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + customName
+							+ " §7(§a" + id + "§7) §f" + clan));
 				} else if (user.getPrimaryGroup().equalsIgnoreCase("humanresources")) {
 					humanresources.addEntry(all.getName());
-					all.setDisplayName(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + all.getCustomName()
-							+ " §7(§a" + id + "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + customName
+							+ " §7(§a" + id + "§7) §f" + clan));
 				} else if (user.getPrimaryGroup().equalsIgnoreCase("qualityassman")) {
 					qualityassman.addEntry(all.getName());
-					all.setDisplayName(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + all.getCustomName()
-							+ " §7(§a" + id + "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + customName
+							+ " §7(§a" + id + "§7) §f" + clan));
 				} else if (user.getPrimaryGroup().equalsIgnoreCase("admin")) {
 					admin.addEntry(all.getName());
-					all.setDisplayName(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + all.getCustomName()
-							+ " §7(§a" + id + "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + customName
+							+ " §7(§a" + id + "§7) §f" + clan));
 				} else if (user.getPrimaryGroup().equalsIgnoreCase("builder")) {
 					builder.addEntry(all.getName());
-					all.setDisplayName(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + all.getCustomName()
-							+ " §7(§a" + id + "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + customName
+							+ " §7(§a" + id + "§7) §f" + clan));
 				} else if (user.getPrimaryGroup().equalsIgnoreCase("designer")) {
 					designer.addEntry(all.getName());
-					all.setDisplayName(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + all.getCustomName()
-							+ " §7(§a" + id + "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + customName
+							+ " §7(§a" + id + "§7) §f" + clan));
 				} else if (user.getPrimaryGroup().equalsIgnoreCase("moderator")) {
 					moderator.addEntry(all.getName());
-					all.setDisplayName(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + all.getCustomName()
-							+ " §7(§a" + id + "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + customName
+							+ " §7(§a" + id + "§7) §f" + clan));
 				} else if (user.getPrimaryGroup().equalsIgnoreCase("support")) {
 					support.addEntry(all.getName());
-					all.setDisplayName(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + all.getCustomName()
-							+ " §7(§a" + id + "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + customName
+							+ " §7(§a" + id + "§7) §f" + clan));
 				} else if (user.getPrimaryGroup().equalsIgnoreCase("translator")) {
 					translator.addEntry(all.getName());
-					all.setDisplayName(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + all.getCustomName()
-							+ " §7(§a" + id + "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + customName
+							+ " §7(§a" + id + "§7) §f" + clan));
 				} else if (user.getPrimaryGroup().equalsIgnoreCase("addon")) {
 					addon.addEntry(all.getName());
-					all.setDisplayName(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + all.getCustomName()
-							+ " §7(§a" + id + "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + customName
+							+ " §7(§a" + id + "§7) §f" + clan));
 				} else if (user.getPrimaryGroup().equalsIgnoreCase("retired")) {
 					retired.addEntry(all.getName());
-					all.setDisplayName(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + all.getCustomName()
-							+ " §7(§a" + id + "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + customName
+							+ " §7(§a" + id + "§7) §f" + clan));
 				} else if (user.getPrimaryGroup().equalsIgnoreCase("beta")) {
 					beta.addEntry(all.getName());
-					all.setDisplayName(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + all.getCustomName()
-							+ " §7(§a" + id + "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix(user.getPrimaryGroup(), RankType.TAB) + customName
+							+ " §7(§a" + id + "§7) §f" + clan));
 				} else {
 					userg.addEntry(all.getName());
-					all.setDisplayName(returnPrefix("default", RankType.CHAT) + all.getCustomName());
-					all.setPlayerListName(returnPrefix("default", RankType.TAB) + all.getCustomName() + " §7(§a" + id
-							+ "§7) §f" + clan);
+					all.displayName(TextUtils.toComponent(returnPrefix("default", RankType.CHAT) + customName));
+					all.playerListName(TextUtils.toComponent(returnPrefix("default", RankType.TAB) + customName + " §7(§a" + id
+							+ "§7) §f" + clan));
 				}
 			}
 		}
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST)
-	public void onChat(AsyncPlayerChatEvent event) {
+	public void onChat(AsyncChatEvent event) {
 		Player player = event.getPlayer();
 		LotusController lc = new LotusController();
-		String message = ChatColor.translateAlternateColorCodes('&', event.getMessage().replace("%", "%%"));
+		String message = TextUtils.translateColors('&', PlainTextComponentSerializer.plainText().serialize(event.message()));
+		String format = "";
 
 		if (lc.getServerName().equalsIgnoreCase("Farmserver")) {
 			String world = "";
@@ -473,13 +478,14 @@ public class ScoreboardHandler implements Listener {
 			} else if (player.getWorld().getEnvironment() == World.Environment.THE_END) {
 				world = "§0The End";
 			}
-			event.setFormat("§7[" + world + "§7] " + player.getDisplayName() + " §7("
-					+ lc.getPlayerData(player, Playerdata.LotusChangeID) + "): " + message);
+			format = "§7[" + world + "§7] " + TextUtils.toLegacy(player.displayName()) + " §7("
+					+ lc.getPlayerData(player, Playerdata.LotusChangeID) + "): " + message;
 		} else {
-			event.setFormat(player.getDisplayName() + " §7(" + lc.getPlayerData(player, Playerdata.LotusChangeID)
-					+ "): " + message);
+			format = TextUtils.toLegacy(player.displayName()) + " §7(" + lc.getPlayerData(player, Playerdata.LotusChangeID)
+					+ "): " + message;
 		}
-
+		Component chatLine = TextUtils.toComponent(format);
+		event.renderer((source, sourceDisplayName, msg, viewer) -> chatLine);
 	}
 
 	static int getSBState(Player player) {
@@ -505,10 +511,10 @@ public class ScoreboardHandler implements Listener {
 		return toReturn;
 	}
 
-	public Team getTeam(Scoreboard scoreboard, String role, ChatColor chatcolor) {
+	public Team getTeam(Scoreboard scoreboard, String role, NamedTextColor color) {
 		Team team = scoreboard.registerNewTeam(returnPrefix(role, RankType.TEAM));
-		team.setPrefix(returnPrefix(role, RankType.TAB));
-		team.setColor(chatcolor);
+		team.prefix(TextUtils.toComponent(returnPrefix(role, RankType.TAB)));
+		team.color(color);
 		team.setOption(Option.COLLISION_RULE, OptionStatus.NEVER); // TBD for removal if issues arise.
 		return team;
 	}
@@ -608,7 +614,7 @@ public class ScoreboardHandler implements Listener {
 				toReturn = "0" + r.nextInt(0, 250) + "0";
 			}
 		}
-		toReturn = net.md_5.bungee.api.ChatColor.translateAlternateColorCodes('&', toReturn); // transforms & -> §
+		toReturn = TextUtils.translateColors('&', toReturn); // transforms & -> §
 		toReturn = LotusController.translateHEX(toReturn); // translates HEX Color Codes into Minecraft (Custom Color
 															// Codes ability)
 		return toReturn;
@@ -725,8 +731,8 @@ public class ScoreboardHandler implements Listener {
 					ZoneId zoneId = ZoneId.ofOffset("GMT", ZoneOffset.of(timeZone));
 					SimpleDateFormat sdf = new SimpleDateFormat(lc.getPlayerData(all, Playerdata.CustomTimeFormat));
 					sdf.setTimeZone(TimeZone.getTimeZone(Objects.requireNonNullElse(zoneId.getId(), "UTC")));
-					all.setPlayerListHeaderFooter("§cLotus §aGaming §fCommunity", "§7Server: §a" + lc.getServerName()
-							+ "\n§7Time: §a" + sdf.format(new Date()) + "\n§7Ping: §a" + all.getPing());
+					all.sendPlayerListHeaderAndFooter(TextUtils.toComponent("§cLotus §aGaming §fCommunity"), TextUtils.toComponent("§7Server: §a" + lc.getServerName()
+							+ "\n§7Time: §a" + sdf.format(new Date()) + "\n§7Ping: §a" + all.getPing()));
 				}
 			}
 		}.runTaskTimerAsynchronously(Main.main, delay, tabRefresh);

@@ -69,7 +69,7 @@ public class ServerRestarter {
 			}
 		}else if(time.matches("03:00:00")) {
 			for(Player all : Bukkit.getOnlinePlayers()) {
-				all.kickPlayer("§aLotus §cGaming §fCommunity\n \n§7The server is rebooting now. \n§aJoin back in a minute!");
+				all.kick(TextUtils.toComponent("§aLotus §cGaming §fCommunity\n \n§7The server is rebooting now. \n§aJoin back in a minute!"));
 			}
 			Bukkit.shutdown();
 		}

@@ -9,6 +9,7 @@ import org.bukkit.entity.Player;
 import eu.lotusgc.mc.main.LotusController;
 import eu.lotusgc.mc.main.Main;
 import eu.lotusgc.mc.misc.Prefix;
+import eu.lotusgc.mc.misc.TextUtils;
 
 public class InvseeCMD implements CommandExecutor{
 
@@ -25,7 +26,7 @@ public class InvseeCMD implements CommandExecutor{
 					if(target != null) {
 						if(target != player) {
 							player.openInventory(target.getInventory());
-							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.invsee.success").replace("%displayer%", target.getDisplayName()));
+							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.invsee.success").replace("%displayer%", TextUtils.toLegacy(target.displayName())));
 							//command.invsee.success -> You can now interact with %displayer%'s inventory!
 						}else {
 							lc.sendMessageReady(player, "command.invsee.samePlayer");

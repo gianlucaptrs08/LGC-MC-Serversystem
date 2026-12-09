@@ -21,6 +21,7 @@ import eu.lotusgc.mc.main.Main;
 import eu.lotusgc.mc.misc.MySQL;
 import eu.lotusgc.mc.misc.Prefix;
 import eu.lotusgc.mc.misc.TextCryptor;
+import eu.lotusgc.mc.misc.TextUtils;
 
 public class PrivateMessageCMD implements CommandExecutor{
 	
@@ -59,30 +60,30 @@ public class PrivateMessageCMD implements CommandExecutor{
 							if(amIBlocked(player, receiver)) {
 								if(player.hasPermission("lgc.command.msg.bypass")) {
 									// command.msg.receiver.BlockedPMBypassInfo -> %displayer% has blocked you, however you can bypass it!
-									receiver.sendMessage(lc.getPrefix(Prefix.PMSYS) + player.getDisplayName() + lc.sendMessageToFormat(player, "command.msg.you") + "§7: " + message);
-									player.sendMessage(lc.getPrefix(Prefix.PMSYS) + lc.sendMessageToFormat(player, "command.msg.you") + receiver.getDisplayName() + "§7: " + message);
+									receiver.sendMessage(lc.getPrefix(Prefix.PMSYS) + TextUtils.toLegacy(player.displayName()) + lc.sendMessageToFormat(player, "command.msg.you") + "§7: " + message);
+									player.sendMessage(lc.getPrefix(Prefix.PMSYS) + lc.sendMessageToFormat(player, "command.msg.you") + TextUtils.toLegacy(receiver.displayName()) + "§7: " + message);
 									map.put(receiver.getUniqueId(), player.getUniqueId());
 									map.put(player.getUniqueId(), receiver.getUniqueId());
 								}else {
 									// command.msg.sender.BlockedByReceiver -> Your message has not been sent, you are blocked by %displayer%!
-									player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.msg.sender.BlockedByReceiver").replace("%displayer%", receiver.getDisplayName()));
+									player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.msg.sender.BlockedByReceiver").replace("%displayer%", TextUtils.toLegacy(receiver.displayName())));
 								}
 							}else {
-								receiver.sendMessage(lc.getPrefix(Prefix.PMSYS) + player.getDisplayName() + lc.sendMessageToFormat(player, "command.msg.you") + "§7: " + message);
-								player.sendMessage(lc.getPrefix(Prefix.PMSYS) + lc.sendMessageToFormat(player, "command.msg.you") + receiver.getDisplayName() + "§7: " + message);
+								receiver.sendMessage(lc.getPrefix(Prefix.PMSYS) + TextUtils.toLegacy(player.displayName()) + lc.sendMessageToFormat(player, "command.msg.you") + "§7: " + message);
+								player.sendMessage(lc.getPrefix(Prefix.PMSYS) + lc.sendMessageToFormat(player, "command.msg.you") + TextUtils.toLegacy(receiver.displayName()) + "§7: " + message);
 								map.put(receiver.getUniqueId(), player.getUniqueId());
 								map.put(player.getUniqueId(), receiver.getUniqueId());
 							}
 						}else {
 							if(player.hasPermission("lgc.command.msg.bypass")) {
 								// command.msg.receiver.DisabledPMBypassInfo -> %displayer% has disabled private messages, however you can bypass it!
-								receiver.sendMessage(lc.getPrefix(Prefix.PMSYS) + player.getDisplayName() + lc.sendMessageToFormat(player, "command.msg.you") + "§7: " + message);
-								player.sendMessage(lc.getPrefix(Prefix.PMSYS) + lc.sendMessageToFormat(player, "command.msg.you") + receiver.getDisplayName() + "§7: " + message);
+								receiver.sendMessage(lc.getPrefix(Prefix.PMSYS) + TextUtils.toLegacy(player.displayName()) + lc.sendMessageToFormat(player, "command.msg.you") + "§7: " + message);
+								player.sendMessage(lc.getPrefix(Prefix.PMSYS) + lc.sendMessageToFormat(player, "command.msg.you") + TextUtils.toLegacy(receiver.displayName()) + "§7: " + message);
 								map.put(receiver.getUniqueId(), player.getUniqueId());
 								map.put(player.getUniqueId(), receiver.getUniqueId());
 							}else {
 								// command.msg.receiver.DisabledPMs -> %displayer% has disabled private messages!
-								player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.msg.receiver.DisabledPMs").replace("%displayer%", receiver.getDisplayName()));
+								player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.msg.receiver.DisabledPMs").replace("%displayer%", TextUtils.toLegacy(receiver.displayName())));
 							}
 						}
 					}else {
@@ -106,23 +107,23 @@ public class PrivateMessageCMD implements CommandExecutor{
 							if(globalMSGBlock(target)) {
 								if(amIBlocked(player, target)) {
 									if(player.hasPermission("lgc.command.msg.bypass")) {
-										target.sendMessage(lc.getPrefix(Prefix.PMSYS) + player.getDisplayName() + lc.sendMessageToFormat(player, "command.msg.you") + "§7: " + message);
-										player.sendMessage(lc.getPrefix(Prefix.PMSYS) + lc.sendMessageToFormat(player, "command.msg.you") + target.getDisplayName() + "§7: " + message);
+										target.sendMessage(lc.getPrefix(Prefix.PMSYS) + TextUtils.toLegacy(player.displayName()) + lc.sendMessageToFormat(player, "command.msg.you") + "§7: " + message);
+										player.sendMessage(lc.getPrefix(Prefix.PMSYS) + lc.sendMessageToFormat(player, "command.msg.you") + TextUtils.toLegacy(target.displayName()) + "§7: " + message);
 									}else {
-										player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.msg.sender.BlockedByReceiver").replace("%displayer%", target.getDisplayName()));
+										player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.msg.sender.BlockedByReceiver").replace("%displayer%", TextUtils.toLegacy(target.displayName())));
 									}
 								}else {
-									target.sendMessage(lc.getPrefix(Prefix.PMSYS) + player.getDisplayName() + lc.sendMessageToFormat(player, "command.msg.you") + "§7: " + message);
-									player.sendMessage(lc.getPrefix(Prefix.PMSYS) + lc.sendMessageToFormat(player, "command.msg.you") + target.getDisplayName() + "§7: " + message);
+									target.sendMessage(lc.getPrefix(Prefix.PMSYS) + TextUtils.toLegacy(player.displayName()) + lc.sendMessageToFormat(player, "command.msg.you") + "§7: " + message);
+									player.sendMessage(lc.getPrefix(Prefix.PMSYS) + lc.sendMessageToFormat(player, "command.msg.you") + TextUtils.toLegacy(target.displayName()) + "§7: " + message);
 								}
 							}else {
 								if(player.hasPermission("lgc.command.msg.bypass")) {
-									target.sendMessage(lc.getPrefix(Prefix.PMSYS) + player.getDisplayName() + lc.sendMessageToFormat(player, "command.msg.you") + "§7: " + message);
-									player.sendMessage(lc.getPrefix(Prefix.PMSYS) + lc.sendMessageToFormat(player, "command.msg.you") + target.getDisplayName() + "§7: " + message);
+									target.sendMessage(lc.getPrefix(Prefix.PMSYS) + TextUtils.toLegacy(player.displayName()) + lc.sendMessageToFormat(player, "command.msg.you") + "§7: " + message);
+									player.sendMessage(lc.getPrefix(Prefix.PMSYS) + lc.sendMessageToFormat(player, "command.msg.you") + TextUtils.toLegacy(target.displayName()) + "§7: " + message);
 									map.put(target.getUniqueId(), player.getUniqueId());
 									map.put(player.getUniqueId(), target.getUniqueId());
 								}else {
-									player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.msg.receiver.DisabledPMs").replace("%displayer%", target.getDisplayName()));
+									player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.msg.receiver.DisabledPMs").replace("%displayer%", TextUtils.toLegacy(target.displayName())));
 								}
 							}
 						}else {
@@ -189,18 +190,18 @@ public class PrivateMessageCMD implements CommandExecutor{
 			List<String> uuids = translateEncodedData(data, password);
 			if(addRemove) {
 				if(uuids.contains(target.getUniqueId().toString())) {
-					blocker.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(blocker, "command.msgopt.blocked.alreadyBlocked").replace("%displayer%", target.getDisplayName()));
+					blocker.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(blocker, "command.msgopt.blocked.alreadyBlocked").replace("%displayer%", TextUtils.toLegacy(target.displayName())));
 				}else {
 					uuids.add(target.getUniqueId().toString());
-					blocker.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(blocker, "command.msgopt.block.addedBlock").replace("%displayer%", target.getDisplayName()));
+					blocker.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(blocker, "command.msgopt.block.addedBlock").replace("%displayer%", TextUtils.toLegacy(target.displayName())));
 				}
 			}else {
 				if(uuids.contains(target.getUniqueId().toString())) {
 					uuids.remove(target.getUniqueId().toString());
-					blocker.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(blocker, "command.msgopt.unblock.removedBlock").replace("%displayer%", target.getDisplayName()));
+					blocker.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(blocker, "command.msgopt.unblock.removedBlock").replace("%displayer%", TextUtils.toLegacy(target.displayName())));
 				}else {
 					uuids.add(target.getUniqueId().toString());
-					blocker.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(blocker, "command.msgopt.unblock.alreadyUnblocked").replace("%displayer%", target.getDisplayName()));
+					blocker.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(blocker, "command.msgopt.unblock.alreadyUnblocked").replace("%displayer%", TextUtils.toLegacy(target.displayName())));
 				}
 			}
 			newBlockCount = uuids.size();

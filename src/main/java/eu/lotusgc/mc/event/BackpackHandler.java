@@ -10,6 +10,7 @@ import org.bukkit.inventory.Inventory;
 
 import eu.lotusgc.mc.main.LotusController;
 import eu.lotusgc.mc.main.Main;
+import eu.lotusgc.mc.misc.TextUtils;
 
 public class BackpackHandler implements Listener {
 	
@@ -17,10 +18,10 @@ public class BackpackHandler implements Listener {
 		LotusController lc = new LotusController();
 		Inventory inventory = null;
 		if(player.hasPermission("lgc.backpack.premium")) {
-			inventory = Bukkit.createInventory(null, 9*6, "§6Backpack");
+			inventory = Bukkit.createInventory(null, 9*6, TextUtils.toComponent("§6Backpack"));
 			inventory.setContents(lc.getBPData(player));
 		}else {
-			inventory = Bukkit.createInventory(null, 9*3, "§6Backpack");
+			inventory = Bukkit.createInventory(null, 9*3, TextUtils.toComponent("§6Backpack"));
 			inventory.setContents(lc.getBPData(player));
 		}
 		player.openInventory(inventory);
@@ -29,7 +30,7 @@ public class BackpackHandler implements Listener {
 	@EventHandler
 	public void onInventoryClose(InventoryCloseEvent event) {
 		Player player = (Player) event.getPlayer();
-		if (event.getView().getTitle().equals("§6Backpack")) {
+		if (TextUtils.toLegacy(event.getView().title()).equals("§6Backpack")) {
 			LotusController lc = new LotusController();
 			Main.logger.info("Backpack closed, attempting to save contents.");
 			lc.saveBPData(player, event.getInventory().getContents());

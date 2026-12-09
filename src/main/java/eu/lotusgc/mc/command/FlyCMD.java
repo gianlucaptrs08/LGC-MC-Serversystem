@@ -16,6 +16,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import eu.lotusgc.mc.main.LotusController;
 import eu.lotusgc.mc.main.Main;
 import eu.lotusgc.mc.misc.Prefix;
+import eu.lotusgc.mc.misc.TextUtils;
 
 public class FlyCMD implements CommandExecutor, Listener {
 	
@@ -54,14 +55,14 @@ public class FlyCMD implements CommandExecutor, Listener {
 							//remove target
 							flyList.remove(target.getUniqueId());
 							target.setAllowFlight(false);
-							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.fly.other.self.disable").replace("%displayer%", target.getDisplayName()));
-							target.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(target, "command.fly.other.target.disable").replace("%displayer%", player.getDisplayName()));
+							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.fly.other.self.disable").replace("%displayer%", TextUtils.toLegacy(target.displayName())));
+							target.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(target, "command.fly.other.target.disable").replace("%displayer%", TextUtils.toLegacy(player.displayName())));
 						}else {
 							//add
 							flyList.add(target.getUniqueId());
 							target.setAllowFlight(true);
-							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.fly.other.self.enable").replace("%displayer%", target.getDisplayName()));
-							target.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(target, "command.fly.other.target.enable").replace("%displayer%", player.getDisplayName()));
+							player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.fly.other.self.enable").replace("%displayer%", TextUtils.toLegacy(target.displayName())));
+							target.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(target, "command.fly.other.target.enable").replace("%displayer%", TextUtils.toLegacy(player.displayName())));
 						}
 					}
 				}else {

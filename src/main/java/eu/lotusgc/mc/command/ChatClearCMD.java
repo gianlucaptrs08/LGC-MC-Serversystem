@@ -9,6 +9,7 @@ import org.bukkit.entity.Player;
 import eu.lotusgc.mc.main.LotusController;
 import eu.lotusgc.mc.main.Main;
 import eu.lotusgc.mc.misc.Prefix;
+import eu.lotusgc.mc.misc.TextUtils;
 
 public class ChatClearCMD implements CommandExecutor{
 
@@ -28,7 +29,7 @@ public class ChatClearCMD implements CommandExecutor{
 					if(player.hasPermission("lgc.command.chatclear.global")) {
 						for(Player all : Bukkit.getOnlinePlayers()) {
 							clearMessage(all);
-							all.sendMessage(lc.getPrefix(Prefix.System) + lc.sendMessageToFormat(all, "command.cc.global").replace("%displayer%", player.getDisplayName()));
+							all.sendMessage(lc.getPrefix(Prefix.System) + lc.sendMessageToFormat(all, "command.cc.global").replace("%displayer%", TextUtils.toLegacy(player.displayName())));
 						}
 					}else {
 						lc.noPerm(player, "lgc.command.chatclear.global");

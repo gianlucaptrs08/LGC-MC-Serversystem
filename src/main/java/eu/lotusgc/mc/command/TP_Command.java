@@ -11,6 +11,7 @@ import org.bukkit.entity.Player;
 import eu.lotusgc.mc.main.LotusController;
 import eu.lotusgc.mc.main.Main;
 import eu.lotusgc.mc.misc.Prefix;
+import eu.lotusgc.mc.misc.TextUtils;
 
 public class TP_Command implements CommandExecutor{
 	
@@ -41,7 +42,7 @@ public class TP_Command implements CommandExecutor{
 								lc.sendMessageReady(player, "global.playerOffline");
 							}else {
 								player.teleport(target.getLocation());
-								player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.tp.player").replace("%displayer%", target.getDisplayName()));
+								player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.tp.player").replace("%displayer%", TextUtils.toLegacy(target.displayName())));
 							}
 						}
 					}else {
@@ -76,7 +77,7 @@ public class TP_Command implements CommandExecutor{
 								lc.sendMessageReady(player, "global.playerOffline");
 							}else {
 								target.teleport(player.getLocation());
-								player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.tphere.player").replace("%displayer%", target.getDisplayName()));
+								player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "command.tphere.player").replace("%displayer%", TextUtils.toLegacy(target.displayName())));
 							}
 						}
 					}else {

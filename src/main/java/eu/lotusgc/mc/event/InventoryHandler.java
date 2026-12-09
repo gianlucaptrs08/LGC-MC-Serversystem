@@ -8,7 +8,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.HashMap;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -25,6 +24,8 @@ import eu.lotusgc.mc.misc.MySQL;
 import eu.lotusgc.mc.misc.Playerdata;
 import eu.lotusgc.mc.misc.Prefix;
 import eu.lotusgc.mc.misc.Serverdata;
+import eu.lotusgc.mc.misc.TextUtils;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 
 public class InventoryHandler implements Listener{
 	
@@ -45,7 +46,7 @@ public class InventoryHandler implements Listener{
 	static String wt_f_te = "§8The End";
 	
 	public static void setNavigatorInventory(Player player) {
-		Inventory mainInventory = Bukkit.createInventory(null, 3*9, navi_title);
+		Inventory mainInventory = Bukkit.createInventory(null, 3*9, TextUtils.toComponent(navi_title));
 		LotusController lc = new LotusController();
 		for(int i = 0; i < 27; i++) {
 			mainInventory.setItem(i, lc.defItem(Material.LIME_STAINED_GLASS_PANE, "§0", 1));
@@ -66,7 +67,7 @@ public class InventoryHandler implements Listener{
 	}
 	
 	public static void setWorldTPInventory(Player player) {
-		Inventory worldtp = Bukkit.createInventory(null, 1*9, wt_title);
+		Inventory worldtp = Bukkit.createInventory(null, 1*9, TextUtils.toComponent(wt_title));
 		LotusController lc = new LotusController();
 		if(lc.getServerName().equalsIgnoreCase("Survival")) {
 			worldtp.setItem(2, lc.wt_Item(Material.GRASS_BLOCK, wt_s_free, Bukkit.getWorld("world")));
@@ -80,14 +81,14 @@ public class InventoryHandler implements Listener{
 	}
 	
 	public static void profileSettings(Player player) {
-		Inventory mainInventory = Bukkit.createInventory(null, 9*3, userProfile_title);
+		Inventory mainInventory = Bukkit.createInventory(null, 9*3, TextUtils.toComponent(userProfile_title));
 		LotusController lc = new LotusController();
 		mainInventory.setItem(26, lc.defItem(Material.BOOK, language_title, 1));
 		player.openInventory(mainInventory);
 	}
 	
 	public static void setLanguageInventory(Player player) {
-		Inventory mainInventory = Bukkit.createInventory(null, 9*3, language_title);
+		Inventory mainInventory = Bukkit.createInventory(null, 9*3, TextUtils.toComponent(language_title));
 		LotusController lc = new LotusController();
 		int slot = 0;
 		String playerLang = lc.getPlayerData(player, Playerdata.Language);
@@ -107,11 +108,11 @@ public class InventoryHandler implements Listener{
 	public void onInventoryClick(InventoryClickEvent event) {
 		Player player = (Player) event.getWhoClicked();
 		if(event.getCurrentItem() == null) return;
-		if(event.getView().getTitle().equalsIgnoreCase(navi_title)) {
+		if(TextUtils.toLegacy(event.getView().title()).equalsIgnoreCase(navi_title)) {
 			LotusController lc = new LotusController();
 			event.setCancelled(true);
 			if(event.getCurrentItem() == null && event.getCurrentItem().getItemMeta() == null) return;
-			String itemName = event.getCurrentItem().getItemMeta().getDisplayName();
+			String itemName = TextUtils.toLegacy(event.getCurrentItem().getItemMeta().displayName());
 			HashMap<String, String> fancyNames = getServerFancynames();
 			if(fancyNames.containsKey(itemName)) {
 				String bungeeName = fancyNames.get(itemName);
@@ -154,12 +155,12 @@ public class InventoryHandler implements Listener{
 					setWorldTPInventory(player);
 				}
 			}
-		}else if(event.getView().getTitle().equalsIgnoreCase(language_title)) {
+		}else if(TextUtils.toLegacy(event.getView().title()).equalsIgnoreCase(language_title)) {
 			event.setCancelled(true);
 			LotusController lc = new LotusController();
 			if(event.getCurrentItem() == null && event.getCurrentItem().getItemMeta() == null) return;
-			String itemName = event.getCurrentItem().getItemMeta().getDisplayName();
-			itemName = ChatColor.stripColor(event.getCurrentItem().getItemMeta().getLore().get(1)).substring(2);
+			String itemName = TextUtils.toLegacy(event.getCurrentItem().getItemMeta().displayName());
+			itemName = PlainTextComponentSerializer.plainText().serialize(event.getCurrentItem().getItemMeta().lore().get(1)).substring(2);
 			if(findAndUpdatePlayerLanguage(player, itemName)) {
 				//Updated language to %language% successfully!
 				player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "event.languageInventory.success").replace("%language%", itemName));
@@ -167,11 +168,11 @@ public class InventoryHandler implements Listener{
 				//Error whilst updating to language %language%
 				player.sendMessage(lc.getPrefix(Prefix.MAIN) + lc.sendMessageToFormat(player, "event.languageInventory.error").replace("%language%", itemName));
 			}
-		}else if(event.getView().getTitle().equalsIgnoreCase(wt_title)) {
+		}else if(TextUtils.toLegacy(event.getView().title()).equalsIgnoreCase(wt_title)) {
 			event.setCancelled(true);
 			LotusController lc = new LotusController();
 			if(event.getCurrentItem() == null || event.getCurrentItem().getItemMeta() == null) return;
-			String itemName = event.getCurrentItem().getItemMeta().getDisplayName();
+			String itemName = TextUtils.toLegacy(event.getCurrentItem().getItemMeta().displayName());
 			if(lc.getServerName().equals("Farmserver")) {
 				if(itemName.equals(wt_f_ow)) {
 					Location spawn = SpawnSystem.getSpawn("mainSpawn");
@@ -197,10 +198,10 @@ public class InventoryHandler implements Listener{
 					player.teleport(spawn);
 				}
 			}
-		}else if(event.getView().getTitle().equalsIgnoreCase(userProfile_title)) {
+		}else if(TextUtils.toLegacy(event.getView().title()).equalsIgnoreCase(userProfile_title)) {
 			event.setCancelled(true);
 			if(event.getCurrentItem() == null || event.getCurrentItem().getItemMeta() == null) return;
-			String itemName = event.getCurrentItem().getItemMeta().getDisplayName();
+			String itemName = TextUtils.toLegacy(event.getCurrentItem().getItemMeta().displayName());
 			if(itemName.equals(language_title)) {
 				event.setCancelled(true);
 				player.closeInventory();

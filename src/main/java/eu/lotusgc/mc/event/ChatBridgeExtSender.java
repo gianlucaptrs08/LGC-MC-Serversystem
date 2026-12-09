@@ -8,7 +8,6 @@ import java.util.HashMap;
 import java.util.UUID;
 
 import org.bukkit.Bukkit;
-import org.bukkit.advancement.AdvancementDisplay;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
@@ -24,6 +23,8 @@ import org.bukkit.event.player.PlayerLevelChangeEvent;
 import eu.lotusgc.mc.main.LotusController;
 import eu.lotusgc.mc.main.Main;
 import eu.lotusgc.mc.misc.ChatBridgeUtils;
+import io.papermc.paper.advancement.AdvancementDisplay;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 
 public class ChatBridgeExtSender implements Listener{
 	
@@ -34,7 +35,7 @@ public class ChatBridgeExtSender implements Listener{
 		AdvancementDisplay ad = event.getAdvancement().getDisplay();
 		long timestamp = (System.currentTimeMillis() / 1000);
 		if(ad != null) {
-			String text = "[<t:" + timestamp + ":f>] ⏫ **" + player.getName() + "** has completed the advancement **" + ad.getTitle() + "**";
+			String text = "[<t:" + timestamp + ":f>] ⏫ **" + player.getName() + "** has completed the advancement **" + PlainTextComponentSerializer.plainText().serialize(ad.title()) + "**";
 			sendPluginMessage(player, lc.getServerName(), text);
 		}
 	}
